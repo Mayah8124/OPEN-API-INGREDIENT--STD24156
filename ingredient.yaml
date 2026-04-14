@@ -34,7 +34,7 @@ paths:
             text/plain:
               schema:
                 type: string
-                example: Ingredient not found
+                example: "Ingredient.id is not found"
 
   /ingredients/{id}/stock?at={temporal}&unit={unit}:
     get:
@@ -49,7 +49,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StockValue'
-
+        404:
+          description: Ingredient not found
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Ingredient.id is not found"
+        400:
+          description: Missing required query parameters
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Either mandatory query parameter 'at' or 'unit' is not provided"
 components:
   schemas:
     Product:
