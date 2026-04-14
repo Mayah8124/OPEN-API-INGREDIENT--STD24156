@@ -76,6 +76,62 @@ paths:
                 items:
                   $ref: '#/components/schemas/DishWithIngredients'
 
+  /dishes/{id}/ingredients:
+    put:
+      description: Update dish ingredients
+      parameters:
+        - $ref: '#/components/parameters/DishIdParam'
+      requestBody:
+        required: true
+        description: List of ingredients to associate or dissociate from the dish
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: chicken
+                  category:
+                    type: string
+                    enum: [vegetable, animal, marine, dairy, other]
+                    example: animal
+                  price:
+                    type: number
+                    format: double
+                    example: 48.9
+      responses:
+        200:
+          description: Ingredients updated
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DishIngredient'
+        400:
+          description: Bad request - request body is missing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Request body is required
+        404:
+          description: Dish not found
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Dish.id={id} is not found"
+
 components:
   schemas:
     Product:
