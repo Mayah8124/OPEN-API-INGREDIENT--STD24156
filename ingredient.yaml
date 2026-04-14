@@ -17,6 +17,23 @@ paths:
                 items:
                   $ref: '#/components/schemas/Ingredients'
 
+  /ingredients/{id}:
+    get:
+      responses:
+        302:
+          description: found ingredient by identifier
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingredients'
+        404:
+          description: ingredient not found
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Ingredient not found
+
 components:
   schemas:
     Product:
