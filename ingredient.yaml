@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Ingredient excercice using OpenAPI
+  title: Ingredient exercise using OpenAPI
   version: 1.0
 servers:
   - url: 'http://localhost:8080'
@@ -49,7 +49,7 @@ components:
           example: chicken
         category:
           type: string
-          enum: [vegetable, animal, marine, dairy,other]
+          enum: [vegetable, animal, marine, dairy, other]
           example: animal
         price:
           type: number
@@ -128,4 +128,32 @@ components:
         unit:
           $ref: '#/components/schemas/UnitType'
 
+  parameters:
+    IngredientIdParam:
+      name: ingredientId
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/Ingredients/properties/id'
 
+    AtParam:
+      name: at
+      in: query
+      required: true
+      schema:
+        type: string
+        format: date-time
+
+    UnitParam:
+      name: unit
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/UnitType'
+
+    DishIdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Dish/properties/id'
