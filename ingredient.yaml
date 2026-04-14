@@ -34,6 +34,20 @@ paths:
                 type: string
                 example: Ingredient not found
 
+  /ingredients/{id}/stock?at={temporal}&unit={unit}:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/IngredientIdParam'
+        - $ref: '#/components/parameters/AtParam'
+        - $ref: '#/components/parameters/UnitParam'
+      responses:
+        200:
+          description: Stock value at a specific time
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockValue'
+
 components:
   schemas:
     Product:
