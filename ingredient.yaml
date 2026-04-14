@@ -19,6 +19,8 @@ paths:
 
   /ingredients/{id}:
     get:
+      parameters:
+        - $ref: '#/components/parameters/IngredientIdParam'
       responses:
         302:
           description: found ingredient by identifier
