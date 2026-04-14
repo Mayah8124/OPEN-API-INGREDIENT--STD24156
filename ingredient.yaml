@@ -63,6 +63,19 @@ paths:
               schema:
                 type: string
                 example: "Either mandatory query parameter 'at' or 'unit' is not provided"
+  /dishes:
+    get:
+      description: Returns a list of dishes
+      responses:
+        200:
+          description: List of dishes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DishWithIngredients'
+
 components:
   schemas:
     Product:
@@ -134,6 +147,40 @@ components:
           type: string
           enum: [start, main, dessert]
           example: start
+
+    DishWithIngredients:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 2
+        name:
+          type: string
+          maxLength: 255
+          example: fried chicken
+        sellingPrice:
+          type: number
+          format: double
+          example: 1500.75
+        ingredients:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              name:
+                type: string
+                example: chicken
+              category:
+                type: string
+                enum: [vegetable, animal, marine, dairy, other]
+                example: animal
+              price:
+                type: number
+                format: double
+                example: 48.9
 
     DishIngredient:
       type: object
